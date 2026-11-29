@@ -111,7 +111,7 @@ pub fn render(inputs: &Inputs) -> String {
                     s(format!(
                         "{}:{}",
                         volume_name(config, "hub"),
-                        magic_strings::HUB_RIN_WD
+                        magic_strings::HUB_RIN_DATA_DIR
                     )),
                     s(format!(
                         "./rin.json:{}:ro",

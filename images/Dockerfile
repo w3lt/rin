@@ -26,7 +26,7 @@ COPY --from=build /out/bin/rin /usr/local/bin/rin
 FROM prebase AS hub
 
 RUN useradd --create-home --uid 1000 --shell /bin/bash hub \
-    && install -d -o hub -g hub /home/hub/rin
+    && install -d -o hub -g hub /home/hub/rin /home/hub/rin/data
 
 USER hub
 WORKDIR /home/hub/rin
