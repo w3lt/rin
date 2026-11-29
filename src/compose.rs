@@ -2,6 +2,7 @@
 //! virtual keys reach containers through `env/<id>.env` files.
 
 use crate::shared::config::{Agent, Authentication, Config, Harness};
+use crate::shared::magic_strings;
 use crate::yaml::{Yaml, list, map, s};
 
 pub const BIFROST_IMAGE: &str = "maximhq/bifrost:v2.7.0";
@@ -99,17 +100,27 @@ pub fn render(inputs: &Inputs) -> String {
             (
                 "environment",
                 map([
-                    ("RIN_CONFIG", s("/etc/rin/rin.json")),
-                    ("RIN_TOKENS", s("/etc/rin/tokens.json")),
-                    ("RIN_DB", s("/var/lib/rin/hub.db")),
+                    ("RIN_CONFIG", s(magic_strings::HUB_RIN_CONFIG_PATH)),
+                    ("RIN_TOKENS", s(magic_strings::HUB_RIN_TOKEN_PATH)),
+                    ("RIN_DB", s(magic_strings::HUB_RIN_DB_PATH)),
                 ]),
             ),
             (
                 "volumes",
                 list([
-                    s(format!("{}:/var/lib/rin", volume_name(config, "hub"))),
-                    s("./rin.json:/etc/rin/rin.json:ro"),
-                    s("./tokens.json:/etc/rin/tokens.json:ro"),
+                    s(format!(
+                        "{}:{}",
+                        volume_name(config, "hub"),
+                        magic_strings::HUB_RIN_WD
+                    )),
+                    s(format!(
+                        "./rin.json:{}:ro",
+                        magic_strings::HUB_RIN_CONFIG_PATH
+                    )),
+                    s(format!(
+                        "./tokens.json:{}:ro",
+                        magic_strings::HUB_RIN_TOKEN_PATH
+                    )),
                 ]),
             ),
             ("ports", list([s("127.0.0.1:10302:7000")])),

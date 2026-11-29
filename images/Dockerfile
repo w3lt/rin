@@ -19,17 +19,17 @@ RUN apt-get update \
     python3 ripgrep unzip vim-tiny xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
-RUN useradd --create-home --uid 1000 --shell /bin/bash agent \
-    && install -d -o agent -g agent /home/agent/work /home/agent/.cache \
-    /home/agent/.claude /home/agent/.codex /home/agent/.pi /home/agent/.pi/agent \
-    /home/agent/.gemini /home/agent/.gemini/config /home/agent/.gemini/antigravity-cli
 COPY --from=build /out/bin/rin /usr/local/bin/rin
 
 
 # ================= HUB IMAGE =================
 FROM prebase AS hub
-RUN install -d /var/lib/rin /etc/rin
-USER agent
+
+RUN useradd --create-home --uid 1000 --shell /bin/bash hub \
+    && install -d -o hub -g hub /home/hub/rin
+
+USER hub
+WORKDIR /home/hub/rin
 CMD ["rin", "hub"]
 
 
@@ -41,6 +41,10 @@ FROM prebase AS base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libatomic1 libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --create-home --uid 1000 --shell /bin/bash agent \
+    && install -d -o agent -g agent /home/agent/work /home/agent/.cache \
+    /home/agent/.claude /home/agent/.codex /home/agent/.pi /home/agent/.pi/agent
 
 COPY --from=nodejs /usr/local/bin/node /usr/local/bin/node
 COPY --from=nodejs /usr/local/lib/node_modules /usr/local/lib/node_modules
@@ -95,6 +99,10 @@ CMD ["rin", "runtime"]
 
 # ================= ANTIGRAVITY IMAGE =================
 FROM prebase AS antigravity
+
+RUN useradd --create-home --uid 1000 --shell /bin/bash agent \
+    && install -d -o agent -g agent /home/agent/work /home/agent/.cache \
+    /home/agent/.gemini /home/agent/.gemini/config /home/agent/.gemini/antigravity-cli
 
 ARG AGY_VERSION=1.5.19-4821414830800896
 ARG AGY_SHA512_AMD64=8160da6ceef2b7b62bb4a630b54b3fb4ee5283377509230736880c4ba4815e848a25cf346954a98134b647eb2f5d34e0364e77fbf74367ffd7dc29c525ddd82d
