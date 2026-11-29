@@ -17,7 +17,7 @@ description: Install the rin command with Homebrew or cargo, and check Docker an
 ### Homebrew
 
 ```sh
-brew install w3lt/tap/rin
+brew install w3lt/chest/rin
 ```
 
 This works on macOS (Apple silicon) and Linux, and also installs shell completions.
