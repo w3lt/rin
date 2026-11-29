@@ -245,16 +245,12 @@ jobs:
           class Rin < Formula
             desc "Deploy and manage your team of AI agents"
             homepage "$REPO"
-            version "$VERSION"
             license any_of: ["MIT", "Apache-2.0"]
 
             on_macos do
               depends_on arch: :arm64
-
-              on_arm do
-                url "$BASE/rin-aarch64-apple-darwin.tar.gz"
-                sha256 "$MACOS_ARM"
-              end
+              url "$BASE/rin-aarch64-apple-darwin.tar.gz"
+              sha256 "$MACOS_ARM"
             end
 
             on_linux do
