@@ -82,7 +82,7 @@ agents:
 ### 1 ・ Summon Rin
 
 ```sh
-brew install w3lt/tap/rin        # macOS (Apple silicon) or Linux
+brew install w3lt/chest/rin      # macOS (Apple silicon) or Linux
 cargo install --locked tohsaka   # or from crates.io, on any platform
 ```
 
