@@ -1,5 +1,7 @@
 pub mod cmd;
 pub mod config;
+#[cfg(any(feature = "host", feature = "hub"))]
+pub mod magic_strings;
 #[macro_use]
 pub mod log;
 

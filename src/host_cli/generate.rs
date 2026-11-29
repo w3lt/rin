@@ -430,6 +430,8 @@ fn write_bifrost(
 
 #[cfg(test)]
 mod tests {
+    use crate::shared::magic_strings;
+
     use super::*;
     use std::collections::BTreeMap;
 
@@ -745,7 +747,10 @@ mod tests {
             "      - ./instructions/backend/INSTRUCTIONS.md:/home/agent/.codex/AGENTS.md:ro\n",
             "      - ./instructions/frontend/INSTRUCTIONS.md:/home/agent/.gemini/GEMINI.md:ro\n",
             "      - ./instructions/devops/INSTRUCTIONS.md:/home/agent/.pi/agent/AGENTS.md:ro\n",
-            "      - ./tokens.json:/etc/rin/tokens.json:ro\n",
+            &format!(
+                "      - ./tokens.json:{}:ro\n",
+                magic_strings::HUB_RIN_TOKEN_PATH
+            ),
             "    hostname: backend\n",
             "    cpus: 1\n",
             "    mem_limit: \"2g\"\n",

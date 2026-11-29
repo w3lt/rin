@@ -6,6 +6,7 @@ pub mod db;
 pub mod sched;
 
 use crate::rinerrln;
+use crate::shared::magic_strings;
 use anyhow::{Context, Result};
 use axum::Router;
 use axum::body::Bytes;
@@ -487,9 +488,9 @@ fn env_or(name: &str, default: &str) -> String {
 
 /// Entry point of `rin hub` in the hub container.
 pub async fn main() -> Result<()> {
-    let config_path = env_or("RIN_CONFIG", "/etc/rin/rin.json");
-    let tokens_path = env_or("RIN_TOKENS", "/etc/rin/tokens.json");
-    let db_path = env_or("RIN_DB", "/var/lib/rin/hub.db");
+    let config_path = env_or("RIN_CONFIG", magic_strings::HUB_RIN_CONFIG_PATH);
+    let tokens_path = env_or("RIN_TOKENS", magic_strings::HUB_RIN_TOKEN_PATH);
+    let db_path = env_or("RIN_DB", magic_strings::HUB_RIN_DB_PATH);
     let listen = env_or("RIN_LISTEN", "0.0.0.0:7000");
 
     let config = config::from_json_file(std::path::Path::new(&config_path))?;
