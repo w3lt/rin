@@ -15,7 +15,7 @@ First, MUST redact secrets and private data before publishing.
 Report security-sensitive findings privately to the user instead of creating or commenting on a public issue.
 
 - Existing issue: read its description and comments with
-  `gh issue view <n> --repo w3lt/rin --comments`.
+  `gh issue view <n> --repo w3lt/rin --json body,comments`.
 - Establish the symptom, expected behavior, reproduction steps
   and affected environment. Ask the user only for information
   that cannot be obtained independently.
@@ -41,7 +41,7 @@ Report security-sensitive findings privately to the user instead of creating or 
   | Host CLI      | `host`           | `src/host_cli.rs`, `src/host_cli/`, `src/compose.rs`, `src/team.rs`, `src/files.rs`, `src/yaml.rs` |
   | Hub           | `hub`            | `src/hub.rs`, `src/hub/`                                                                           |
   | Agent runtime | `agent`          | `src/agent_runtime.rs`, `src/agent_runtime/`, `src/mcp.rs`                                         |
-  | Hub or agent  | `hub` or `agent` | `src/signal.rs`                                                                                    |
+  | Hub or agent  | `hub` or `agent` | `src/signals.rs`                                                                                   |
   | Shared        | all              | `src/main.rs`, `src/shared.rs`, `src/shared/`, `src/client.rs`, `src/proto.rs`, `src/display.rs`   |
   | Config        | all              | `rin-schema.json` (embedded by `src/shared/config.rs`), `examples/team/rin.yml` (test fixture)     |
   | Container     | —                | `images/Dockerfile`, `src/compose.rs`                                                              |
